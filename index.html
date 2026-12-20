@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>My_Logo_Design — Logo Grid Studio</title>
+    <meta name="description" content="Build a minimal geometric logo on a construction grid, cell by cell, with shapes, a pen tool and AI concept drafts. Export SVG, AI, PDF, EPS, DXF and PNG." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='none' stroke='%23171717' stroke-width='2'/%3E%3Ccircle cx='13' cy='16' r='6.5' fill='none' stroke='%234f46e5' stroke-width='2'/%3E%3Ccircle cx='19' cy='16' r='6.5' fill='none' stroke='%23171717' stroke-width='2'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="My_Logo_Design">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="2" />
+          <circle cx="13" cy="16" r="6.5" fill="none" stroke="var(--accent)" stroke-width="2" />
+          <circle cx="19" cy="16" r="6.5" fill="none" stroke="currentColor" stroke-width="2" />
+        </svg>
+        <span class="brand-name">My_Logo_Design</span>
+        <span class="version-badge" id="version-badge" title="Application version and build">v0</span>
+      </a>
+      <span class="divider" aria-hidden="true"></span>
+      <input id="doc-name" class="doc-name" value="Untitled logo" spellcheck="false" autocomplete="off" aria-label="Project name" />
+      <span id="save-status" class="save-status" aria-live="polite"></span>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost hide-sm" data-act="ai" data-icon="spark" title="Let AI draft logo concepts from a brief"><span class="label">AI concepts</span></button>
+        <button class="btn btn-ghost hide-sm" data-act="delivery" data-icon="package" title="Build a client delivery package: brand guidelines, logo files and tokens"><span class="label">Delivery</span></button>
+        <span class="divider hide-sm" aria-hidden="true"></span>
+        <button class="btn btn-ghost hide-sm" data-act="open" data-icon="folder" title="Open a project file (.json)"><span class="label">Open</span></button>
+        <button class="btn btn-ghost hide-sm" data-act="save-project" data-icon="save" title="Save project file (.json)"><span class="label">Save</span></button>
+        <button class="btn btn-ghost" data-act="new" data-icon="file" title="Start a new logo"><span class="label">New</span></button>
+        <span class="divider"></span>
+        <button class="btn btn-icon" data-act="undo" data-icon="undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled></button>
+        <button class="btn btn-icon" data-act="redo" data-icon="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled></button>
+        <span class="divider"></span>
+        <button class="btn btn-primary" data-act="export" data-icon="download" title="Export (Ctrl+E)"><span class="label">Export</span></button>
+      </div>
+    </header>
+
+    <main class="workspace" id="workspace">
+      <section class="canvas-wrap" id="canvas-wrap">
+        <svg id="canvas" xmlns="http://www.w3.org/2000/svg" aria-label="Logo canvas">
+          <defs>
+            <clipPath id="clip-artboard"><rect x="0" y="0" width="1000" height="1000" /></clipPath>
+          </defs>
+          <rect id="artboard-shadow" x="0" y="0" width="1000" height="1000" />
+          <g id="artboard">
+            <rect id="artboard-bg" x="0" y="0" width="1000" height="1000" />
+            <g id="faces" clip-path="url(#clip-artboard)"></g>
+            <path id="grid-lines" clip-path="url(#clip-artboard)" fill="none" />
+            <rect id="artboard-border" x="0" y="0" width="1000" height="1000" fill="none" />
+            <g id="shapes" clip-path="url(#clip-artboard)"></g>
+          </g>
+          <g id="overlay"></g>
+        </svg>
+        <div class="starters" id="starters" hidden>
+          <span class="starters-label">Click any cell to fill it, or start from a starter</span>
+          <div class="starter-list" id="starter-list"></div>
+        </div>
+
+        <nav class="toolbar" id="toolbar" data-orient="vertical" aria-label="Tools">
+          <button class="tb-grip" id="tb-grip" data-icon="grip" title="Drag to move the toolbar · double-click to reset · right-click to flip" aria-label="Move toolbar"></button>
+          <div class="tb-tools" role="group" aria-label="Tools">
+            <button class="tool" data-tool="select" data-icon="select" title="Select and move shapes (V)" aria-label="Select"></button>
+            <button class="tool" data-tool="direct" data-icon="direct" title="Direct select (A) — drag any corner to curve it" aria-label="Direct select"></button>
+            <button class="tool" data-tool="fill" data-icon="fill" title="Fill cells (B)" aria-label="Fill cells"></button>
+            <button class="tool" data-tool="erase" data-icon="eraser" title="Erase cells (E)" aria-label="Erase cells"></button>
+            <span class="tb-sep"></span>
+            <button class="tool" data-tool="line" data-icon="line" title="Line (L) — cuts the cells it crosses" aria-label="Line"></button>
+            <button class="tool" data-tool="rect" data-icon="rect" title="Rectangle (R) — Shift: square · Alt: from centre" aria-label="Rectangle"></button>
+            <button class="tool" data-tool="ellipse" data-icon="ellipse" title="Ellipse (O) — Shift: circle · Alt: from centre" aria-label="Ellipse"></button>
+            <button class="tool" data-tool="polygon" data-icon="polygon" title="Polygon (N) — drag from the centre" aria-label="Polygon"></button>
+            <button class="tool" data-tool="pen" data-icon="pen" title="Pen (P) — click for corners, drag for curves · Shift+click adds a point · Alt+click removes one" aria-label="Pen"></button>
+            <span class="tb-sep"></span>
+            <button class="tool" data-tool="move" data-icon="move" title="Move the active grid (M)" aria-label="Move grid"></button>
+            <button class="tool" data-tool="pan" data-icon="hand" title="Pan (H, or hold Space)" aria-label="Pan"></button>
+          </div>
+          <div class="tb-tools tb-toggles">
+            <button class="tool" id="tb-snap" data-icon="magnet" title="Snap to grid points (S)" aria-label="Snap" aria-pressed="true"></button>
+            <button class="tool" id="tb-orient" data-icon="orient" title="Flip toolbar horizontal / vertical" aria-label="Flip toolbar orientation"></button>
+          </div>
+        </nav>
+      </section>
+
+      <aside class="panel" id="panel" aria-label="Properties">
+        <section class="panel-section" id="shape-section" hidden>
+          <div class="section-head">
+            <h2 id="shape-title">Shape</h2>
+            <span class="row-actions">
+              <button class="btn btn-ghost btn-sm" data-act="duplicate-shape" data-icon="copy" title="Duplicate (Ctrl+D)"><span class="label">Duplicate</span></button>
+              <button class="btn btn-ghost btn-sm btn-danger" data-act="delete-shape" data-icon="trash" title="Delete (Delete)"><span class="label">Delete</span></button>
+            </span>
+          </div>
+          <div class="controls" id="shape-controls">
+            <label class="field" data-shape-field="w"><span>Width</span><input type="range" id="shape-w" min="1" max="1000" step="1" /><output id="shape-w-out">0</output></label>
+            <label class="field" data-shape-field="h"><span>Height</span><input type="range" id="shape-h" min="1" max="1000" step="1" /><output id="shape-h-out">0</output></label>
+            <label class="field" data-shape-field="rx"><span>Radius X</span><input type="range" id="shape-rx" min="1" max="600" step="1" /><output id="shape-rx-out">0</output></label>
+            <label class="field" data-shape-field="ry"><span>Radius Y</span><input type="range" id="shape-ry" min="1" max="600" step="1" /><output id="shape-ry-out">0</output></label>
+            <label class="field" data-shape-field="r"><span>Radius</span><input type="range" id="shape-r" min="1" max="700" step="1" /><output id="shape-r-out">0</output></label>
+            <label class="field" data-shape-field="sides"><span>Sides</span><input type="range" id="shape-sides" min="3" max="12" step="1" /><output id="shape-sides-out">6</output></label>
+            <label class="field" data-shape-field="rotation"><span>Rotation</span><input type="range" id="shape-rotation" min="-180" max="180" step="1" /><output id="shape-rotation-out">0°</output></label>
+            <label class="field" data-shape-field="corners"><span>Corners</span><input type="range" id="shape-corners" min="0" max="500" step="1" /><output id="shape-corners-out">0</output></label>
+            <label class="field" data-shape-field="anchors"><span>Anchors</span><output id="shape-anchors-out" class="wide">0</output></label>
+          </div>
+          <div class="field-row">
+            <span class="field-row-label">Outline</span>
+            <div class="swatches" id="shape-swatches" role="radiogroup" aria-label="Shape outline colour"></div>
+          </div>
+          <label class="field"><span>Width</span><input type="range" id="shape-stroke-w" min="0" max="40" step="0.5" /><output id="shape-stroke-w-out">2</output></label>
+          <label class="check"><input type="checkbox" id="shape-closed" /><span>Closed path</span></label>
+          <label class="check"><input type="checkbox" id="shape-visible" checked /><span>Visible (hidden shapes stop cutting cells)</span></label>
+          <div class="row" id="fill-inside-row" hidden>
+            <span class="row-label">Fill the cells inside this shape with the current style</span>
+            <button class="btn btn-ghost btn-sm" data-act="fill-inside" data-icon="fill">Fill inside</button>
+          </div>
+          <p class="hint" id="shape-hint"></p>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-head">
+            <h2>Cell style</h2>
+            <span class="hint">Click a filled cell again to clear it</span>
+          </div>
+          <div class="style-targets" role="tablist" aria-label="Edit fill or stroke">
+            <button class="style-chip" id="target-fill" role="tab" data-target="fill" title="Edit the fill"><span class="chip-box" id="chip-fill"></span>Fill</button>
+            <button class="style-chip" id="target-stroke" role="tab" data-target="stroke" title="Edit the outline"><span class="chip-box" id="chip-stroke"></span>Stroke</button>
+            <button class="btn-icon-sm" id="style-swap" data-icon="swap" title="Swap fill and stroke" aria-label="Swap fill and stroke"></button>
+            <button class="btn-icon-sm" id="style-default" data-icon="none" title="Reset to solid fill, no stroke" aria-label="Reset style"></button>
+          </div>
+          <div class="swatches" id="swatches" role="radiogroup" aria-label="Colour"></div>
+          <label class="field" id="stroke-width-field"><span>Width</span><input type="range" id="stroke-width" min="0.5" max="40" step="0.5" /><output id="stroke-width-out">0</output></label>
+          <div class="field-row">
+            <span class="field-row-label">Background</span>
+            <div class="swatches" id="bg-swatches" role="radiogroup" aria-label="Background colour"></div>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-head">
+            <h2>Grid</h2>
+            <button class="btn btn-ghost btn-sm" data-act="add-layer" data-icon="plus">Add grid</button>
+          </div>
+          <ul class="layer-list" id="layer-list" role="listbox" aria-label="Grid layers"></ul>
+          <div class="controls" id="layer-controls">
+            <label class="field"><span>Type</span><select id="layer-type"></select></label>
+            <label class="field"><span id="density-label">Cells</span><input type="range" id="layer-density" min="2" max="40" step="1" /><output id="density-out">10</output></label>
+            <label class="field"><span>Rotation</span><input type="range" id="layer-rotation" min="-90" max="90" step="1" /><output id="rotation-out">0°</output></label>
+            <label class="field"><span>Offset X</span><input type="range" id="layer-x" min="-500" max="500" step="1" /><output id="x-out">0</output></label>
+            <label class="field"><span>Offset Y</span><input type="range" id="layer-y" min="-500" max="500" step="1" /><output id="y-out">0</output></label>
+          </div>
+          <div class="controls" id="polygon-defaults" hidden>
+            <label class="field"><span>Sides</span><input type="range" id="poly-sides" min="3" max="12" step="1" /><output id="poly-sides-out">6</output></label>
+          </div>
+        </section>
+
+        <section class="panel-section" id="shapes-section" hidden>
+          <div class="section-head">
+            <h2>Shapes</h2>
+            <span class="hint" id="shapes-count">0</span>
+          </div>
+          <ul class="shape-list" id="shape-list" role="listbox" aria-label="Shapes"></ul>
+        </section>
+
+        <section class="panel-section panel-tip">
+          <p class="tip"><strong>Tip</strong> Draw shapes with the rectangle, ellipse and polygon tools or the pen. Every outline cuts the cells it crosses, so you can fill parts of a shape separately.</p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="statusbar">
+      <div class="status-left">
+        <span id="status-tool">Fill</span><span class="dot">·</span>
+        <span id="status-cells">100 cells</span><span class="dot">·</span>
+        <span id="status-filled">0 filled</span>
+        <span id="status-hint" class="status-hint"></span>
+      </div>
+      <div class="status-right">
+        <button class="btn btn-ghost btn-sm" data-act="toggle-snap" data-icon="magnet" id="snap-toggle" aria-pressed="true" title="Snap to grid points (S)"><span class="label">Snap</span></button>
+        <button class="btn btn-ghost btn-sm" data-act="toggle-grid" data-icon="grid" id="grid-toggle" aria-pressed="true" title="Show or hide the grid (G)"><span class="label">Grid</span></button>
+        <button class="btn btn-ghost btn-sm" data-act="toggle-panel" data-icon="layout" id="panel-toggle" aria-pressed="true" title="Show or hide the properties panel"><span class="label">Panel</span></button>
+        <button class="btn btn-ghost btn-sm hide-sm" data-act="shortcuts" data-icon="keyboard" title="Keyboard shortcuts (?)">Shortcuts</button>
+        <span class="divider"></span>
+        <div class="zoom" role="group" aria-label="Zoom">
+          <button class="btn btn-icon btn-sm" data-act="zoom-out" data-icon="minus" aria-label="Zoom out"></button>
+          <button class="zoom-label" data-act="zoom-reset" id="zoom-label" title="Zoom to 100%">100%</button>
+          <button class="btn btn-icon btn-sm" data-act="zoom-in" data-icon="plus" aria-label="Zoom in"></button>
+          <button class="btn btn-ghost btn-sm" data-act="zoom-fit" data-icon="fit" title="Fit artboard (Ctrl+0)"><span class="label">Fit</span></button>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="export-dialog" class="dialog">
+      <form method="dialog" class="dialog-form">
+        <header class="dialog-head">
+          <h2>Export logo</h2>
+          <button class="btn btn-icon" value="close" data-icon="x" aria-label="Close"></button>
+        </header>
+        <div class="dialog-body">
+          <div class="export-layout">
+            <div class="export-preview" id="export-preview"></div>
+            <div class="export-options">
+              <div class="field">
+                <span>Format</span>
+                <div class="segmented segmented-wrap" id="export-format">
+                  <button type="button" data-format="svg" class="active" title="Vector · web standard">SVG</button>
+                  <button type="button" data-format="ai" title="Adobe Illustrator (PDF-compatible)">AI</button>
+                  <button type="button" data-format="pdf" title="Vector PDF">PDF</button>
+                  <button type="button" data-format="eps" title="Encapsulated PostScript">EPS</button>
+                  <button type="button" data-format="dxf" title="AutoCAD R12 · outlines only">DXF</button>
+                  <button type="button" data-format="png" title="Raster image">PNG</button>
+                </div>
+              </div>
+              <div class="field" id="export-size-field">
+                <span>Size</span>
+                <div class="segmented" id="export-size">
+                  <button type="button" data-size="512">512</button>
+                  <button type="button" data-size="1024" class="active">1024</button>
+                  <button type="button" data-size="2048">2048</button>
+                  <button type="button" data-size="4096">4096</button>
+                </div>
+              </div>
+              <label class="check"><input type="checkbox" id="export-transparent" /><span>Transparent background</span></label>
+              <label class="check" id="export-grid-wrap"><input type="checkbox" id="export-grid" /><span>Include construction grid</span></label>
+            </div>
+          </div>
+        </div>
+        <footer class="dialog-foot">
+          <span class="muted" id="export-hint"></span>
+          <button type="button" class="btn btn-primary" id="export-download" data-icon="download">Download</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="ai-dialog" class="dialog dialog-wide">
+      <form method="dialog" class="dialog-form">
+        <header class="dialog-head">
+          <h2><span class="ai-title-spark" data-icon="spark"></span>AI logo concepts</h2>
+          <button class="btn btn-icon" value="close" data-icon="x" aria-label="Close"></button>
+        </header>
+        <div class="dialog-body ai-layout">
+          <div class="ai-side">
+            <label class="field field-stack"><span>Concept brief</span>
+              <textarea id="ai-brief" rows="4" placeholder="Describe the brand, the feeling and the symbols you like. e.g. “A calm, minimal mark for a tea house: a rising steam curl inside a circle, two colours.”"></textarea>
+            </label>
+            <div class="chips" id="ai-chips" aria-label="Style hints"></div>
+            <div class="ai-row">
+              <label class="field"><span>Concepts</span><input type="range" id="ai-count" min="2" max="8" step="1" value="4" /><output id="ai-count-out">4</output></label>
+              <label class="check"><input type="checkbox" id="ai-context" checked /><span>Smart context</span></label>
+            </div>
+            <details class="ai-provider" id="ai-provider-box">
+              <summary>Provider &amp; model <span class="muted" id="ai-provider-summary"></span></summary>
+              <div class="ai-provider-body">
+                <label class="field"><span>Provider</span>
+                  <select id="ai-provider">
+                    <option value="openai">OpenAI</option>
+                    <option value="anthropic">Claude (Anthropic)</option>
+                    <option value="gemini">Google Gemini</option>
+                    <option value="custom">OpenAI-compatible (custom)</option>
+                    <option value="local">Local (Ollama, LM Studio…)</option>
+                    <option value="demo">Offline demo (no AI)</option>
+                  </select>
+                </label>
+                <label class="field" id="ai-key-field"><span>API key</span><input type="password" id="ai-key" autocomplete="off" spellcheck="false" placeholder="sk-…" /></label>
+                <label class="field" id="ai-url-field"><span>Base URL</span><input type="text" id="ai-url" spellcheck="false" placeholder="https://api.openai.com/v1" /></label>
+                <label class="field" id="ai-preset-field" hidden><span>Local server</span>
+                  <select id="ai-preset">
+                    <option value="http://localhost:11434/v1">Ollama · localhost:11434</option>
+                    <option value="http://localhost:1234/v1">LM Studio · localhost:1234</option>
+                    <option value="http://localhost:8080/v1">llama.cpp · localhost:8080</option>
+                    <option value="http://localhost:8000/v1">vLLM · localhost:8000</option>
+                    <option value="">Other…</option>
+                  </select>
+                </label>
+                <label class="field" id="ai-model-field"><span>Model</span>
+                  <input type="text" id="ai-model" list="ai-models" spellcheck="false" placeholder="Fetch or type a model id" />
+                  <datalist id="ai-models"></datalist>
+                </label>
+                <div class="ai-row" id="ai-actions-row">
+                  <button type="button" class="btn btn-ghost btn-sm" id="ai-fetch" data-icon="refresh">Fetch models</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="ai-test" data-icon="check">Test model</button>
+                  <span class="muted" id="ai-test-result"></span>
+                </div>
+                <label class="field"><span>Temperature</span><input type="range" id="ai-temp" min="0" max="2" step="0.1" value="0.9" /><output id="ai-temp-out">0.9</output></label>
+                <p class="hint" id="ai-provider-hint">The key is stored only in this browser and sent only to the provider you choose. Local servers must allow browser requests (Ollama: set <code>OLLAMA_ORIGINS=*</code>).</p>
+              </div>
+            </details>
+            <button type="button" class="btn btn-primary" id="ai-generate" data-icon="spark">Generate concepts</button>
+            <p class="muted" id="ai-status" aria-live="polite"></p>
+          </div>
+          <div class="ai-results" id="ai-results">
+            <div class="ai-empty" id="ai-empty">Describe your idea, then generate. Each concept is a real, fully editable logo: grids, shapes and filled cells.</div>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="delivery-dialog" class="dlv-dialog" aria-label="Client delivery studio">
+      <div class="dlv-shell">
+        <header class="dlv-top dlv-chrome">
+          <div class="dlv-heading">
+            <span class="dlv-heading-icon" data-icon="package"></span>
+            <div class="dlv-heading-text">
+              <h2>Client delivery</h2>
+              <p id="dlv-subtitle">Brand guidelines, logo files and tokens in one package</p>
+            </div>
+          </div>
+          <div class="dlv-top-actions">
+            <button type="button" class="btn btn-ghost" id="dlv-save-html" data-icon="code" title="Save a self-contained brand guidelines HTML file"><span class="label">Save HTML</span></button>
+            <button type="button" class="btn btn-ghost" id="dlv-print" data-icon="printer" title="Print or save the guidelines as an A4 PDF"><span class="label">PDF / Print</span></button>
+            <button type="button" class="btn btn-primary" id="dlv-export" data-icon="download" title="Build and download the delivery ZIP"><span class="label">Export ZIP</span></button>
+            <button type="button" class="btn btn-icon" id="dlv-close" data-icon="x" aria-label="Close delivery studio"></button>
+          </div>
+        </header>
+        <div class="dlv-notice" id="dlv-notice" role="status" hidden></div>
+        <div class="dlv-body">
+          <aside class="dlv-side dlv-chrome" id="dlv-side" aria-label="Delivery settings">
+            <section class="dlv-sec">
+              <h3><span class="dlv-num">01</span> Brand information</h3>
+              <label class="dlv-field"><span>Brand name</span><input class="dlv-input" data-dlv="brand" maxlength="60" autocomplete="off" placeholder="e.g. Luma"></label>
+              <label class="dlv-field"><span>Tagline</span><input class="dlv-input" data-dlv="tagline" maxlength="120" autocomplete="off" placeholder="One short line that sums up the brand"></label>
+              <label class="dlv-field"><span>Brand description</span><textarea class="dlv-input" data-dlv="description" maxlength="550" rows="3" placeholder="A short paragraph for the introduction page"></textarea></label>
+              <label class="dlv-field"><span>Designer / Studio</span><input class="dlv-input" data-dlv="designer" maxlength="80" autocomplete="off"></label>
+              <label class="dlv-field"><span>Contact email or website</span><input class="dlv-input" data-dlv="contact" maxlength="120" autocomplete="off"></label>
+              <div class="dlv-grid2">
+                <label class="dlv-field"><span>Version</span><input class="dlv-input" data-dlv="version" maxlength="20" autocomplete="off"></label>
+                <label class="dlv-field"><span>Delivery date</span><input class="dlv-input" type="date" data-dlv="date"></label>
+              </div>
+            </section>
+
+            <section class="dlv-sec">
+              <h3><span class="dlv-num">02</span> Logo artwork</h3>
+              <p class="dlv-note">The primary composition is generated from the live canvas as tight, transparent SVGs in five colour variants. Add extra compositions as approved SVG artwork, such as a logo mark.</p>
+              <div id="dlv-compositions"></div>
+              <button type="button" class="btn btn-ghost btn-sm dlv-wide" id="dlv-add-comp" data-icon="plus"><span class="label">Add composition (SVG)</span></button>
+              <input type="file" id="dlv-comp-file" accept=".svg,image/svg+xml" multiple hidden>
+            </section>
+
+            <section class="dlv-sec">
+              <h3><span class="dlv-num">03</span> Brand colours</h3>
+              <div id="dlv-palette-editor"></div>
+              <button type="button" class="btn btn-ghost btn-sm dlv-wide" id="dlv-sync-palette" data-icon="refresh"><span class="label">Sync colours from canvas</span></button>
+              <label class="dlv-field"><span>Verified print colour notes</span><textarea class="dlv-input" data-dlv="printNotes" maxlength="400" rows="2" placeholder="ICC profile, verified CMYK or spot-colour references"></textarea></label>
+              <p class="dlv-note">Print colours are not inferred from RGB. Enter approved production specifications here.</p>
+            </section>
+
+            <section class="dlv-sec">
+              <h3><span class="dlv-num">04</span> Typography</h3>
+              <label class="dlv-field"><span>Heading font</span><input class="dlv-input" data-dlv="headingFont" maxlength="70" autocomplete="off"></label>
+              <label class="dlv-field"><span>Heading weight</span>
+                <select class="dlv-input" data-dlv="headingWeight">
+                  <option value="400">400</option>
+                  <option value="500">500</option>
+                  <option value="600">600</option>
+                  <option value="700">700</option>
+                  <option value="800">800</option>
+                  <option value="900">900</option>
+                </select>
+              </label>
+              <label class="dlv-field"><span>Body font</span><input class="dlv-input" data-dlv="bodyFont" maxlength="70" autocomplete="off"></label>
+              <label class="dlv-field"><span>Body weight</span>
+                <select class="dlv-input" data-dlv="bodyWeight">
+                  <option value="300">300</option>
+                  <option value="400">400</option>
+                  <option value="500">500</option>
+                  <option value="600">600</option>
+                </select>
+              </label>
+              <label class="dlv-field"><span>Font provider / licence information</span><textarea class="dlv-input" data-dlv="fontLicense" maxlength="400" rows="2"></textarea></label>
+              <p class="dlv-note">Font previews use installed fonts. Font binaries are not redistributed.</p>
+            </section>
+
+            <section class="dlv-sec">
+              <h3><span class="dlv-num">05</span> Logo usage rules</h3>
+              <label class="dlv-field"><span>Clear space (% of artwork height)</span><input class="dlv-input" type="number" data-dlv="clearSpace" data-min="0" data-max="100" min="0" max="100" step="1"></label>
+              <div class="dlv-grid2">
+                <label class="dlv-field"><span>Digital minimum (px)</span><input class="dlv-input" type="number" data-dlv="minPx" data-min="1" data-max="5000" min="1" max="5000" step="1"></label>
+                <label class="dlv-field"><span>Print minimum (mm)</span><input class="dlv-input" type="number" data-dlv="minMm" data-min="1" data-max="1000" min="1" max="1000" step="1"></label>
+              </div>
+              <label class="dlv-field"><span>Additional usage instructions</span><textarea class="dlv-input" data-dlv="usage" maxlength="400" rows="2"></textarea></label>
+              <label class="dlv-field"><span>Rights and ownership notes</span><textarea class="dlv-input" data-dlv="rights" maxlength="500" rows="2"></textarea></label>
+            </section>
+
+            <section class="dlv-sec">
+              <h3><span class="dlv-num">06</span> Background mapping</h3>
+              <label class="dlv-field"><span>Light background</span>
+                <select class="dlv-input" data-dlv="lightVariant">
+                  <option value="color">Full Color</option>
+                  <option value="reverse">Reverse</option>
+                  <option value="black">Black</option>
+                  <option value="white">White</option>
+                  <option value="gray">Grayscale</option>
+                </select>
+              </label>
+              <label class="dlv-field"><span>Grey background</span>
+                <select class="dlv-input" data-dlv="greyVariant">
+                  <option value="color">Full Color</option>
+                  <option value="reverse">Reverse</option>
+                  <option value="black">Black</option>
+                  <option value="white">White</option>
+                  <option value="gray">Grayscale</option>
+                </select>
+              </label>
+              <label class="dlv-field"><span>Dark background</span>
+                <select class="dlv-input" data-dlv="darkVariant">
+                  <option value="color">Full Color</option>
+                  <option value="reverse">Reverse</option>
+                  <option value="black">Black</option>
+                  <option value="white">White</option>
+                  <option value="gray">Grayscale</option>
+                </select>
+              </label>
+              <span class="dlv-label">Grey background colour</span>
+              <div class="dlv-color-row">
+                <input type="color" class="dlv-color" data-dlv="greyColor" aria-label="Grey background colour">
+                <span id="dlv-grey-value">#E5E7EB</span>
+              </div>
+            </section>
+
+            <section class="dlv-sec">
+              <h3><span class="dlv-num">07</span> Export settings</h3>
+              <div class="dlv-checks">
+                <label class="check"><input type="checkbox" data-dlv-format="svg"><span>SVG</span></label>
+                <label class="check"><input type="checkbox" data-dlv-format="png"><span>PNG</span></label>
+                <label class="check"><input type="checkbox" data-dlv-format="previews"><span>Previews</span></label>
+              </div>
+              <span class="dlv-label">PNG longest-edge sizes</span>
+              <div class="dlv-checks dlv-sizes">
+                <label class="check"><input type="checkbox" data-dlv-size="64"><span>64</span></label>
+                <label class="check"><input type="checkbox" data-dlv-size="128"><span>128</span></label>
+                <label class="check"><input type="checkbox" data-dlv-size="256"><span>256</span></label>
+                <label class="check"><input type="checkbox" data-dlv-size="512"><span>512</span></label>
+                <label class="check"><input type="checkbox" data-dlv-size="1024"><span>1024</span></label>
+                <label class="check"><input type="checkbox" data-dlv-size="2048"><span>2048</span></label>
+                <label class="check"><input type="checkbox" data-dlv-size="4096"><span>4096</span></label>
+              </div>
+              <label class="dlv-field"><span>Attach saved guidelines PDF (optional)</span><input type="file" class="dlv-file" id="dlv-pdf" accept=".pdf,application/pdf"></label>
+              <p class="dlv-note" id="dlv-pdf-hint">No PDF attached. Use PDF / Print first, save the guide, then attach it here to include it in the ZIP.</p>
+            </section>
+
+            <section class="dlv-sec">
+              <h3><span class="dlv-num">08</span> Preflight &amp; approval</h3>
+              <div id="dlv-preflight"></div>
+              <label class="check dlv-approve"><input type="checkbox" id="dlv-approved"><span>I have reviewed the artwork, usage rules, contrast, colours and delivery rights.</span></label>
+              <div id="dlv-status" class="dlv-status" role="status" aria-live="polite"></div>
+            </section>
+          </aside>
+
+          <main class="dlv-preview dlv-chrome" id="dlv-preview">
+            <div class="dlv-preview-bar">
+              <strong>Brand guidelines preview</strong>
+              <span id="dlv-page-count" class="dlv-pagecount"></span>
+            </div>
+            <div id="dlv-guide" class="dlv-guide"></div>
+          </main>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="print-root" class="dlv-print-root" aria-hidden="true"></div>
+
+    <dialog id="confirm-dialog" class="dialog dialog-sm">
+      <form method="dialog" class="dialog-form">
+        <header class="dialog-head"><h2 id="confirm-title">Are you sure?</h2></header>
+        <div class="dialog-body"><p class="muted" id="confirm-message"></p></div>
+        <footer class="dialog-foot">
+          <button class="btn btn-ghost" value="cancel">Cancel</button>
+          <button class="btn btn-primary" value="confirm" id="confirm-ok">Continue</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="shortcuts-dialog" class="dialog">
+      <form method="dialog" class="dialog-form">
+        <header class="dialog-head">
+          <h2>Keyboard shortcuts</h2>
+          <button class="btn btn-icon" value="close" data-icon="x" aria-label="Close"></button>
+        </header>
+        <div class="dialog-body" id="shortcuts-body"></div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <input type="file" id="file-input" accept="application/json,.json" hidden />
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

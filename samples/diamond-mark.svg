@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+  <title>Diamond mark</title>
+  <rect width="1000" height="1000" fill="#ffffff"/>
+  <path fill="#4f46e5" fill-rule="evenodd" d="M500 765.165L234.835 500L500 234.835L765.165 500L500 765.165ZM323.2233 500L500 676.7767L676.7767 500L500 323.2233L323.2233 500Z"/>
+  <path fill="#171717" fill-rule="evenodd" d="M500 676.7767L323.2233 500L500 323.2233L676.7767 500L500 676.7767Z"/>
+
+</svg>

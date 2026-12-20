@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+  <title>Brick frame</title>
+  <rect width="1000" height="1000" fill="#ffffff"/>
+  <path fill="#171717" fill-rule="evenodd" d="M300 300L700 300L700 400L800 400L800 500L700 500L700 600L800 600L800 700L200 700L200 600L300 600L300 500L200 500L200 400L300 400L300 300ZM600 400L400 400L400 500L600 500L600 400Z"/>
+
+</svg>

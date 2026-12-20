@@ -1,0 +1,19 @@
+node_modules/
+dist/
+release/
+release-build/
+.old-release/
+*.local
+*.log
+.DS_Store
+Thumbs.db
+
+# Local tooling and assistant state (never published)
+.workbuddy-ai/
+.perch/
+.vercel/
+.vercel-deploy/
+
+# Generated Anna App bundle (rebuild with: npm run anna:bundle)
+anna-app/*/bundle/
+anna-app/*/.anna/

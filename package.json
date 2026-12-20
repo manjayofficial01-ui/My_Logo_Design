@@ -1,0 +1,71 @@
+{
+  "name": "my_logo_design",
+  "productName": "Logo Grid Studio",
+  "private": true,
+  "version": "2.3.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "author": "Manjay Dongol (ViboCoder)",
+  "description": "Logo Grid Studio turns a construction grid into clean, editable vector logos. Everything runs on-device with no account or uploads; AI concepts are opt-in. Ships as an Electron desktop app, a static web app and an Anna App. Real planar arrangement, six export formats and a complete client delivery ZIP.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "samples": "node scripts/samples.mjs",
+    "desktop": "npm run build && node scripts/desktop.mjs",
+    "desktop:pack": "npm run build && electron-builder --win --dir",
+    "desktop:dist": "npm run build && electron-builder --win",
+    "anna:bundle": "node scripts/anna-bundle.mjs"
+  },
+  "build": {
+    "appId": "studio.logogrid.desktop",
+    "productName": "Logo Grid Studio",
+    "copyright": "Copyright © 2026 Manjay Dongol (ViboCoder), Nepal",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "LogoGridStudio-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Logo Grid Studio",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
