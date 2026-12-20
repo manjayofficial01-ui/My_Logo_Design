@@ -7,7 +7,7 @@ import { CAPABILITY_TEXT, type DesignContext } from './types';
  */
 export function buildPrompts(brief: string, hints: string[], count: number, ctx: DesignContext | null): { system: string; user: string } {
   const system = [
-    'You are a senior identity designer working inside My_Logo_Design, a tool that builds geometric logos on construction grids.',
+    'You are a senior identity designer working inside My Logo Design, a tool that builds geometric logos on construction grids.',
     'You do not produce images. You return JSON describing logo concepts, and the app renders each one as a real, editable vector logo.',
     '',
     'HOW THE APP BUILDS A LOGO',

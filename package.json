@@ -1,12 +1,12 @@
 {
   "name": "my_logo_design",
-  "productName": "Logo Grid Studio",
+  "productName": "My Logo Design",
   "private": true,
   "version": "2.3.0",
   "type": "module",
   "main": "electron/main.cjs",
   "author": "Manjay Dongol (ViboCoder)",
-  "description": "Logo Grid Studio turns a construction grid into clean, editable vector logos. Everything runs on-device with no account or uploads; AI concepts are opt-in. Ships as an Electron desktop app, a static web app and an Anna App. Real planar arrangement, six export formats and a complete client delivery ZIP.",
+  "description": "My Logo Design turns a construction grid into clean, editable vector logos. Everything runs on-device with no account or uploads; AI concepts are opt-in. Ships as an Electron desktop app, a static web app and an Anna App. Real planar arrangement, six export formats and a complete client delivery ZIP.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -21,8 +21,8 @@
     "anna:bundle": "node scripts/anna-bundle.mjs"
   },
   "build": {
-    "appId": "studio.logogrid.desktop",
-    "productName": "Logo Grid Studio",
+    "appId": "studio.mylogodesign.desktop",
+    "productName": "My Logo Design",
     "copyright": "Copyright © 2026 Manjay Dongol (ViboCoder), Nepal",
     "directories": {
       "output": "release",
@@ -44,7 +44,7 @@
         }
       ],
       "icon": "build/icon.ico",
-      "artifactName": "LogoGridStudio-Setup-${version}.${ext}"
+      "artifactName": "MyLogoDesign-Setup-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -52,7 +52,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Logo Grid Studio",
+      "shortcutName": "My Logo Design",
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",
       "installerHeaderIcon": "build/icon.ico",

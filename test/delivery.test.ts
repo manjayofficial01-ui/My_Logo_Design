@@ -508,7 +508,7 @@ describe('delivery documents and tokens', () => {
       buildManifest({
         config: c,
         compositions: [comp],
-        generator: 'My_Logo_Design test',
+        generator: 'My Logo Design test',
         generatedAt: '2026-01-01T00:00:00.000Z',
         attachedGuidelinesPDF: false,
         preflightWarnings: [],

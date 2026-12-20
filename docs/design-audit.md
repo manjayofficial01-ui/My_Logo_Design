@@ -1,4 +1,4 @@
-# Design audit — Logo Grid Studio (v2.2.0)
+# Design audit — My Logo Design (v2.2.0)
 
 Audited surfaces: main editor (1440 / 1024 / 820 / 560 / 320 px, light + dark), Export dialog, AI concepts dialog, Client delivery studio.
 Evidence: live Playwright renders of the production build + computed-style / geometry measurements.

@@ -1,7 +1,7 @@
 /**
  * Builds the curated Anna App bundle from the production web build.
  *
- *   src/  --(npm run build)-->  dist/  --(this script)-->  anna-app/logo-grid-studio/bundle/
+ *   src/  --(npm run build)-->  dist/  --(this script)-->  anna-app/my-logo-design/bundle/
  *
  * The bundle is never edited by hand. This script copies the built assets,
  * normalises asset URLs to relative paths, adds the app icon, and enforces the
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = path.join(root, 'dist');
-const appDir = path.join(root, 'anna-app', 'logo-grid-studio');
+const appDir = path.join(root, 'anna-app', 'my-logo-design');
 const bundle = path.join(appDir, 'bundle');
 const ICONS = ['icon.svg', 'icon.png'];
 

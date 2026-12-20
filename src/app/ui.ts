@@ -564,7 +564,7 @@ export function createUi(store: EditorStore, hooks: UiHooks): UiActions {
     try {
       const doc = sanitizeDocument(JSON.parse(await file.text()));
       if (!doc) {
-        toast('That file is not a valid My_Logo_Design project.');
+        toast('That file is not a valid My Logo Design project.');
         return;
       }
       store.replaceDocument(doc, true);

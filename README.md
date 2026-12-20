@@ -1,22 +1,22 @@
-# Logo Grid Studio
+# My Logo Design
 
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Web App](https://img.shields.io/badge/web-live-brightgreen.svg)](https://logo-grid-studio.vercel.app)
-[![Desktop](https://img.shields.io/badge/desktop-Windows%20installer-171717.svg)](https://github.com/manjayofficial01-ui/Logo_Grid_Studio/releases)
-[![Anna App](https://img.shields.io/badge/Anna%20App-logo--grid--studio-4f46e5.svg)](https://anna.partners)
+[![Web App](https://img.shields.io/badge/web-live-brightgreen.svg)](https://my-logo-design.vercel.app)
+[![Desktop](https://img.shields.io/badge/desktop-Windows%20installer-171717.svg)](https://github.com/manjayofficial01-ui/My_Logo_Design/releases)
+[![Anna App](https://img.shields.io/badge/Anna%20App-my--logo--design-4f46e5.svg)](https://anna.partners)
 
 🇳🇵 Made in Nepal by ViboCoder — Manjay Dongol
 
 - **Author / VibeCoder:** Manjay Dongol
 - **Country:** Nepal 🇳🇵
 - **GitHub Profile:** <https://github.com/manjayofficial01-ui>
-- **Web App:** <https://logo-grid-studio.vercel.app>
-- **Repository:** <https://github.com/manjayofficial01-ui/Logo_Grid_Studio>
-- **Anna App:** `logo-grid-studio` on Anna OS (bundled in [`anna-app/logo-grid-studio`](anna-app/logo-grid-studio))
+- **Web App:** <https://my-logo-design.vercel.app>
+- **Repository:** <https://github.com/manjayofficial01-ui/My_Logo_Design>
+- **Anna App:** `my-logo-design` on Anna OS (bundled in [`anna-app/my-logo-design`](anna-app/my-logo-design))
 
 **Version 2.3.0** — the badge in the top bar shows the version and build stamp, e.g. `v2.3.0 · build 20261220.1903`.
 
-Logo Grid Studio is a precision logo maker for geometric marks, inspired by [one.design/logo-grid](https://one.design/logo-grid): draw a logo on a construction grid, cut the cells with lines, shapes and pen curves, fill them, export clean vectors for Illustrator, print or CAD, and hand the client a complete delivery package with brand guidelines. An optional AI concept panel drafts real, editable documents when you want a first idea to react to. Everything runs on-device — no account, no uploads, no runtime dependencies — as a web app, an installable Windows desktop app and an Anna App.
+My Logo Design is a precision logo maker for geometric marks, inspired by [one.design/logo-grid](https://one.design/logo-grid): draw a logo on a construction grid, cut the cells with lines, shapes and pen curves, fill them, export clean vectors for Illustrator, print or CAD, and hand the client a complete delivery package with brand guidelines. An optional AI concept panel drafts real, editable documents when you want a first idea to react to. Everything runs on-device — no account, no uploads, no runtime dependencies — as a web app, an installable Windows desktop app and an Anna App.
 
 ## Features
 
@@ -33,8 +33,8 @@ Logo Grid Studio is a precision logo maker for geometric marks, inspired by [one
 
 ## Screenshots
 
-![Logo Grid Studio editor in light theme with the Pixel heart starter](docs/screenshots/01-editor-light.png)
-![Logo Grid Studio editor in dark theme with the Golden target starter](docs/screenshots/02-editor-dark.png)
+![My Logo Design editor in light theme with the Pixel heart starter](docs/screenshots/01-editor-light.png)
+![My Logo Design editor in dark theme with the Golden target starter](docs/screenshots/02-editor-dark.png)
 ![Export dialog with live vector preview and format options](docs/screenshots/03-export-dialog.png)
 ![AI logo concepts dialog with generated editable concepts](docs/screenshots/04-ai-concepts.png)
 ![Client delivery studio with live brand guidelines preview](docs/screenshots/05-delivery-studio.png)
@@ -43,25 +43,25 @@ Logo Grid Studio is a precision logo maker for geometric marks, inspired by [one
 
 ### Desktop (Windows)
 
-Download the latest installer from [Releases](https://github.com/manjayofficial01-ui/Logo_Grid_Studio/releases) (`LogoGridStudio-Setup-2.3.0.exe`), run it, and launch **Logo Grid Studio** from the Start menu or desktop shortcut.
+Download the latest installer from [Releases](https://github.com/manjayofficial01-ui/My_Logo_Design/releases) (`MyLogoDesign-Setup-2.3.0.exe`), run it, and launch **My Logo Design** from the Start menu or desktop shortcut.
 
-- Installs per user by default (`%LOCALAPPDATA%\Programs\Logo Grid Studio`), lets you pick another folder, creates Start Menu and desktop shortcuts.
+- Installs per user by default (`%LOCALAPPDATA%\Programs\My Logo Design`), lets you pick another folder, creates Start Menu and desktop shortcuts.
 - The installer is not code-signed, so Windows SmartScreen may ask for confirmation on first run.
 - Uninstalling removes the app and shortcuts but keeps your projects.
 
 ### Web
 
-Open the hosted app at <https://logo-grid-studio.vercel.app>. No installation is required; it works offline after first load.
+Open the hosted app at <https://my-logo-design.vercel.app>. No installation is required; it works offline after first load.
 
 ### Anna App
 
-Open **Logo Grid Studio** (`logo-grid-studio`) from the Anna OS app launcher, or `#mention` it in a conversation. Drawing, exporting and delivery cost 0 Energy; AI concept batches show their estimated cost on the Generate button before running, and projects autosave to your Anna account.
+Open **My Logo Design** (`my-logo-design`) from the Anna OS app launcher, or `#mention` it in a conversation. Drawing, exporting and delivery cost 0 Energy; AI concept batches show their estimated cost on the Generate button before running, and projects autosave to your Anna account.
 
 ### From source
 
 ```bash
-git clone https://github.com/manjayofficial01-ui/Logo_Grid_Studio.git
-cd Logo_Grid_Studio
+git clone https://github.com/manjayofficial01-ui/My_Logo_Design.git
+cd My_Logo_Design
 npm install
 npm run dev        # open the printed URL
 ```
@@ -107,12 +107,12 @@ Seven editable starters appear on an empty canvas so you can see what the tool c
 | `npm run preview`      | Serve the production build locally                            |
 | `npm test`             | Run the engine, export, shape, AI, delivery and Anna tests (134) |
 | `npm run samples`      | Re-export the starter logos into `samples/`                   |
-| `npm run anna:bundle`  | Build `dist/`, then curate the Anna bundle into `anna-app/logo-grid-studio/bundle/` |
+| `npm run anna:bundle`  | Build `dist/`, then curate the Anna bundle into `anna-app/my-logo-design/bundle/` |
 | `npm run desktop`      | Build and launch the Electron desktop app from source         |
 | `npm run desktop:pack` | Build an unpacked Windows app into `release/win-unpacked/`    |
 | `npm run desktop:dist` | Build the Windows installer into `release/`                   |
 
-**Windows installer:** `npm run desktop:dist` produces `release/LogoGridStudio-Setup-<version>.exe`.
+**Windows installer:** `npm run desktop:dist` produces `release/MyLogoDesign-Setup-<version>.exe`.
 
 **Web deploy:** the static build in `dist/` is deployed to Vercel as a static site (`vercel.json` → `outputDirectory: "."`, `buildCommand: ""`). Stage `dist/` plus `vercel.json` as the project root and run `vercel --prod --archive=tgz`.
 
@@ -121,7 +121,7 @@ Seven editable starters appear on an empty canvas so you can see what the tool c
 ```bash
 npm run build
 node scripts/anna-bundle.mjs                  # curated bundle + quota/CSP gates
-cd anna-app/logo-grid-studio
+cd anna-app/my-logo-design
 anna-app validate --strict
 anna-app apps push
 anna-app apps sync-meta --logo icon.png
@@ -131,7 +131,7 @@ anna-app apps cut 2.3.0 --changelog "Initial release"
 ## Project structure
 
 ```text
-Logo_Grid_Studio/
+My_Logo_Design/
 ├── electron/            desktop shell: main process (app:// protocol, windows, print, session) + preload bridge
 ├── build/               app icon sources: icon.svg → icon.png (512) and multi-size icon.ico
 ├── src/
@@ -144,7 +144,7 @@ Logo_Grid_Studio/
 │   ├── anna/            Anna OS host adapter (gated on ?wid=) + pure Energy/error helpers
 │   └── app/             store, viewport, renderer, tools, toolbar, UI, persistence
 ├── anna-app/
-│   └── logo-grid-studio/  manifest.json (schema 4), app.json, fixtures, generated bundle/
+│   └── my-logo-design/  manifest.json (schema 4), app.json, fixtures, generated bundle/
 ├── scripts/             desktop launcher, Anna bundle builder, sample exporter
 ├── test/                Vitest suites (engine, export, delivery, AI, Anna)
 ├── docs/                design audits, delivery research, screenshots/

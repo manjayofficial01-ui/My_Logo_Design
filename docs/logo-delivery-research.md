@@ -1,6 +1,6 @@
 # Professional logo delivery systems — research and integration notes
 
-This document records the analysis behind the **Client Delivery** studio added in v2.1.0: what the reference delivery builder does, what commercial logo-delivery tools and brand-guideline standards expect, where the reference falls short, and how the equivalent workflow was rebuilt inside My_Logo_Design so that the artwork comes from the live canvas instead of manual uploads.
+This document records the analysis behind the **Client Delivery** studio added in v2.1.0: what the reference delivery builder does, what commercial logo-delivery tools and brand-guideline standards expect, where the reference falls short, and how the equivalent workflow was rebuilt inside My Logo Design so that the artwork comes from the live canvas instead of manual uploads.
 
 ---
 
@@ -80,7 +80,7 @@ Artwork is **uploaded by hand, one SVG per variant per layout**. Each layout exp
 
 ### 2.6 Gaps found and how they were addressed
 
-| # | Gap in the reference | Consequence | Response in My_Logo_Design |
+| # | Gap in the reference | Consequence | Response in My Logo Design |
 | --- | --- | --- | --- |
 | 1 | Artwork only by manual upload | Designer must export, crop and recolour five variants by hand; the tool is a packager, not a delivery pipeline | **Artwork is derived from the live canvas**: tight-cropped transparent SVG per variant, computed from the planar arrangement's faces and shapes |
 | 2 | Variants are independent files | Inconsistent crops, sizes and colours between variants | All five variants are produced from one geometry pass with a shared tight bounding box |
@@ -166,7 +166,7 @@ This closes the gap between "brand guidelines for designers" and "brand values f
 
 ---
 
-## 4. Integration design in My_Logo_Design
+## 4. Integration design in My Logo Design
 
 ### 4.1 Module map
 

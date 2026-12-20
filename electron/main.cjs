@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * My_Logo_Design — Electron main process.
+ * My Logo Design — Electron main process.
  *
  * The built web app (dist/) is served from a private, secure `app://` scheme so
  * that localStorage, CompressionStream and crypto APIs behave exactly as they do
@@ -28,7 +28,7 @@ const path = require('node:path');
 const APP_SCHEME = 'app';
 const APP_HOST = 'logo-grid';
 const APP_ORIGIN = `${APP_SCHEME}://${APP_HOST}`;
-const APP_ID = 'studio.logogrid.desktop';
+const APP_ID = 'studio.mylogodesign.desktop';
 const DIST_DIR = path.join(__dirname, '..', 'dist');
 const ICON_PATH = path.join(__dirname, '..', 'build', 'icon.ico');
 const DEV_URL = process.env.LOGO_GRID_DEV_URL || '';
@@ -294,7 +294,7 @@ function createWindow() {
     minWidth: 1024,
     minHeight: 700,
     show: false,
-    title: 'My_Logo_Design — Logo Grid Studio',
+    title: 'My Logo Design',
     backgroundColor: nativeTheme.shouldUseDarkColors ? '#111111' : '#f5f5f5',
     icon: app.isPackaged ? undefined : ICON_PATH,
     autoHideMenuBar: true,

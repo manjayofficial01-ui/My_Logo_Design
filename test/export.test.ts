@@ -93,7 +93,7 @@ describe('SVG writer', () => {
   it('writes fills, cell strokes and shapes with true curves', () => {
     const { doc, arr, styles } = sampleDoc();
     const svg = buildSvg(doc, arr, styles, { background: true, grid: false });
-    expect(svg).toContain('<desc>Created with My_Logo_Design v');
+    expect(svg).toContain('<desc>Created with My Logo Design v');
     expect(svg).toContain('fill-rule="evenodd"');
     expect(svg).toMatch(/<path fill="none" stroke="#ef4444" stroke-width="4"/);
     expect(svg).toContain('C'); // cubic Béziers from the pen path and the ellipse
@@ -106,7 +106,7 @@ describe('SVG writer', () => {
 describe('PDF / AI writers', () => {
   const { doc, arr, styles } = sampleDoc();
   const x = collectExport(doc, arr, styles, { grid: true });
-  const pdf = buildPdf(x, { background: '#ffffff', title: doc.name, creator: 'My_Logo_Design test' });
+  const pdf = buildPdf(x, { background: '#ffffff', title: doc.name, creator: 'My Logo Design test' });
 
   it('produces a structurally valid PDF with correct offsets', () => {
     expect(pdf.startsWith('%PDF-1.4\n')).toBe(true);
@@ -133,10 +133,10 @@ describe('PDF / AI writers', () => {
   });
 
   it('writes the same document as a PDF-compatible .ai file', () => {
-    const ai = buildAi(x, { background: null, title: doc.name, creator: 'My_Logo_Design test' });
+    const ai = buildAi(x, { background: null, title: doc.name, creator: 'My Logo Design test' });
     expect(ai.startsWith('%PDF-1.4\n')).toBe(true);
-    expect(ai).toContain('% My_Logo_Design test - PDF-compatible Adobe Illustrator document');
-    expect(ai).toContain('/Creator (My_Logo_Design test)');
+    expect(ai).toContain('% My Logo Design test - PDF-compatible Adobe Illustrator document');
+    expect(ai).toContain('/Creator (My Logo Design test)');
     expect(ai.includes(' re f\n')).toBe(false);
   });
 });
@@ -144,7 +144,7 @@ describe('PDF / AI writers', () => {
 describe('EPS writer', () => {
   it('is a self-contained EPSF document', () => {
     const { doc, arr, styles } = sampleDoc();
-    const eps = buildEps(collectExport(doc, arr, styles, { grid: false }), { background: '#ffffff', title: doc.name, creator: 'My_Logo_Design' });
+    const eps = buildEps(collectExport(doc, arr, styles, { grid: false }), { background: '#ffffff', title: doc.name, creator: 'My Logo Design' });
     expect(eps.startsWith('%!PS-Adobe-3.0 EPSF-3.0\n')).toBe(true);
     expect(eps).toContain('%%BoundingBox: 0 0 1000 1000');
     expect(eps).toContain('%%Title: Export sample');
@@ -159,7 +159,7 @@ describe('EPS writer', () => {
 describe('DXF writer', () => {
   it('is a balanced R12 DXF with native lines, arcs and polylines', () => {
     const { doc, arr, styles } = sampleDoc();
-    const dxf = buildDxf(collectExport(doc, arr, styles, { grid: false }), { title: doc.name, creator: 'My_Logo_Design' });
+    const dxf = buildDxf(collectExport(doc, arr, styles, { grid: false }), { title: doc.name, creator: 'My Logo Design' });
     const lines = dxf.trimEnd().split('\n');
     expect(lines[0]).toBe('999');
     expect(lines[2]).toBe('0');

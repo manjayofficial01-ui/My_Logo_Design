@@ -114,7 +114,7 @@ export function connectAnna(): Promise<boolean> {
         /* locale events are optional */
       }
       try {
-        await rt.window?.set_title({ title: 'Logo Grid Studio' });
+        await rt.window?.set_title({ title: 'My Logo Design' });
       } catch {
         /* title is cosmetic */
       }
