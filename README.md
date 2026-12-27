@@ -1,6 +1,6 @@
 # My Logo Design
 
-[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![MITNC-1.0 License](https://img.shields.io/badge/license-MITNC--1.0-blue.svg)](LICENSE)
 [![Web App](https://img.shields.io/badge/web-live-brightgreen.svg)](https://my-logo-design.vercel.app)
 [![Desktop](https://img.shields.io/badge/desktop-Windows%20installer-171717.svg)](https://github.com/manjayofficial01-ui/My_Logo_Design/releases)
 [![Anna App](https://img.shields.io/badge/Anna%20App-my--logo--design-4f46e5.svg)](https://anna.partners)
@@ -184,4 +184,4 @@ AI concepts are opt-in: on the web/desktop you bring your own provider key, whic
 
 ## License
 
-[MIT](LICENSE) © 2026 Manjay Dongol (ViboCoder), Nepal 🇳🇵
+[MITNC-1.0](LICENSE) © 2026 Manjay Dongol (ViboCoder), Nepal 🇳🇵
